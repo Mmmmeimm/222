@@ -1,0 +1,300 @@
+/* 根元素样式变量定义 */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* 配色方案：深色主题 */
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #1a1a2e;
+
+  /* 字体渲染优化 */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 链接样式 */
+a {
+  font-weight: 500;
+  color: #e94560;
+  text-decoration: inherit;
+}
+/* 链接悬停效果 */
+a:hover {
+  color: #c73e54;
+}
+
+/* 页面整体样式 */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #1a1a2e;
+}
+
+/* 标题样式 */
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+/* 按钮基础样式 */
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+/* 按钮悬停效果 */
+button:hover {
+  border-color: #e94560;
+}
+/* 按钮聚焦效果 */
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* 卡片通用样式 */
+.card {
+  padding: 2em;
+}
+
+/* 应用根容器样式 */
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* ========================================
+   Element Plus 自定义样式 - 深色主题
+   ======================================== */
+
+/* 下拉选择框输入框样式 */
+.el-select .el-input__wrapper {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+}
+
+/* 下拉菜单容器样式修复 */
+.el-select-dropdown {
+  z-index: 9999 !important;
+  background-color: #16213e !important;
+  border: 1px solid #333 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+/* 下拉菜单列表样式 */
+.el-select-dropdown__list {
+  padding: 0 !important;
+  margin: 0 !important;
+  max-height: 300px !important;
+  overflow-y: auto !important;
+}
+
+/* 下拉菜单项样式 */
+.el-select-dropdown__item {
+  background-color: #16213e !important;
+  color: #fff !important;
+  padding: 10px 16px !important;
+  height: 40px !important;
+  line-height: 20px !important;
+  font-size: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  cursor: pointer !important;
+  transition: background-color 0.2s !important;
+}
+
+/* 下拉菜单项悬停效果 */
+.el-select-dropdown__item:hover {
+  background-color: rgba(233, 69, 96, 0.3) !important;
+}
+
+/* 下拉菜单项选中状态 */
+.el-select-dropdown__item.is-selected {
+  background-color: #e94560 !important;
+  color: #fff !important;
+}
+
+/* 确保下拉菜单位置正确 */
+.el-popper {
+  z-index: 9999 !important;
+}
+
+/* 修复滚动容器问题 */
+body,
+.main-content {
+  overflow-x: visible !important;
+}
+
+/* 确保下拉菜单不被裁剪 */
+* {
+  overflow-anchor: none;
+}
+
+/* 统一修复所有原生 select 下拉框 */
+select {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+  border: 1px solid #333 !important;
+  border-radius: 6px !important;
+  padding: 0.75rem !important;
+  font-size: 1rem !important;
+  cursor: pointer !important;
+}
+
+/* 修复 select 下拉选项 */
+select option {
+  background-color: #1a1a2e !important;
+  color: #fff !important;
+  padding: 10px !important;
+}
+
+/* 修复 select 悬停状态 */
+select:hover {
+  border-color: #e94560 !important;
+}
+
+/* 修复 select 聚焦状态 */
+select:focus {
+  outline: none !important;
+  border-color: #e94560 !important;
+  box-shadow: 0 0 0 2px rgba(233, 69, 96, 0.2) !important;
+}
+
+/* 输入框包装器样式 */
+.el-input__wrapper {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 0 0 1px #333 inset !important;
+}
+
+/* 输入框包装器悬停效果 */
+.el-input__wrapper:hover {
+  box-shadow: 0 0 0 1px #e94560 inset !important;
+}
+
+/* 输入框包装器聚焦效果 */
+.el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px #e94560 inset !important;
+}
+
+/* 输入框内部文字样式 */
+.el-input__inner {
+  color: #fff !important;
+}
+
+/* 文本域内部文字样式 */
+.el-textarea__inner {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+}
+
+/* 下拉菜单选项样式补充 */
+.el-select-dropdown__item {
+  color: #fff !important;
+}
+
+.el-select-dropdown__item:hover {
+  background-color: rgba(233, 69, 96, 0.3) !important;
+}
+
+/* 主按钮样式 */
+.el-button--primary {
+  background-color: #e94560 !important;
+  border-color: #e94560 !important;
+}
+
+/* 主按钮悬停效果 */
+.el-button--primary:hover {
+  background-color: #c73e54 !important;
+  border-color: #c73e54 !important;
+}
+
+/* 表单标签样式 */
+.el-form-item__label {
+  color: #fff !important;
+}
+
+/* 分页器按钮样式 */
+.el-pagination button,
+.el-pager li {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+}
+
+/* 分页器当前页样式 */
+.el-pager li.is-active {
+  background-color: #e94560 !important;
+  color: #fff !important;
+}
+
+/* 对话框样式 */
+.el-dialog {
+  background-color: #16213e !important;
+}
+
+/* 对话框头部、内容、标题样式 */
+.el-dialog__header,
+.el-dialog__body,
+.el-dialog__title {
+  color: #fff !important;
+}
+
+/* 消息提示样式 */
+.el-message {
+  background-color: #16213e !important;
+  border-color: #333 !important;
+}
+
+/* 消息提示内容样式 */
+.el-message__content {
+  color: #fff !important;
+}
+
+/* 输入框占位符样式 */
+.el-input__inner::placeholder,
+.el-textarea__inner::placeholder {
+  color: #888 !important;
+}
+
+/* 可滚动容器样式 */
+.scrollable-container {
+  height: 300px;
+  overflow-y: auto;
+  border-radius: 8px;
+  background-color: #16213e;
+  border: 1px solid #2a3f5f;
+}
+
+/* 滚动条轨道样式 */
+.scrollable-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollable-container::-webkit-scrollbar-track {
+  background: #16213e;
+  border-radius: 3px;
+}
+
+/* 滚动条滑块样式 */
+.scrollable-container::-webkit-scrollbar-thumb {
+  background: #4a4a6a;
+  border-radius: 3px;
+}
+
+/* 滚动条滑块悬停效果 */
+.scrollable-container::-webkit-scrollbar-thumb:hover {
+  background: #5a5a8a;
+}

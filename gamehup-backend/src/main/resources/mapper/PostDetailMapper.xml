@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gamehub.mapper.PostDetailMapper">
+
+    <resultMap id="BaseResultMap" type="com.gamehub.entity.PostDetail">
+        <id column="id" property="id" />
+        <result column="user_id" property="userId" />
+        <result column="category_id" property="categoryId" />
+        <result column="title" property="title" />
+        <result column="content" property="content" />
+        <result column="image_url" property="imageUrl" />
+        <result column="likes" property="likes" />
+        <result column="favorites" property="favorites" />
+        <result column="views" property="views" />
+        <result column="status" property="status" />
+        <result column="created_at" property="createdAt" />
+        <result column="updated_at" property="updatedAt" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, user_id, category_id, title, content, image_url, likes, favorites, views, status, created_at, updated_at
+    </sql>
+
+    <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM post_detail
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.gamehub.entity.PostDetail">
+        INSERT INTO post_detail (user_id, category_id, title, content, image_url, likes, favorites, views, status, created_at, updated_at)
+        VALUES (#{userId}, #{categoryId}, #{title}, #{content}, #{imageUrl}, #{likes}, #{favorites}, #{views}, #{status}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <update id="updateById" parameterType="com.gamehub.entity.PostDetail">
+        UPDATE post_detail
+        SET
+        <if test="userId != null">user_id = #{userId},</if>
+        <if test="categoryId != null">category_id = #{categoryId},</if>
+        <if test="title != null">title = #{title},</if>
+        <if test="content != null">content = #{content},</if>
+        <if test="imageUrl != null">image_url = #{imageUrl},</if>
+        <if test="likes != null">likes = #{likes},</if>
+        <if test="favorites != null">favorites = #{favorites},</if>
+        <if test="views != null">views = #{views},</if>
+        <if test="status != null">status = #{status},</if>
+        <if test="updatedAt != null">updated_at = #{updatedAt}</if>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM post_detail WHERE id = #{id}
+    </delete>
+
+    <select id="selectByUserId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM post_detail
+        WHERE user_id = #{userId}
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="selectByCategoryId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM post_detail
+        WHERE category_id = #{categoryId} AND status = 1
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="searchByKeyword" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM post_detail
+        WHERE status = 1 AND (title LIKE CONCAT('%', #{keyword}, '%') OR content LIKE CONCAT('%', #{keyword}, '%'))
+        ORDER BY created_at DESC
+    </select>
+</mapper>

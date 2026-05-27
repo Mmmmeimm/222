@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gamehub.mapper.OrderMapper">
+
+    <resultMap id="BaseResultMap" type="com.gamehub.entity.Order">
+        <id column="id" property="id" />
+        <result column="user_id" property="userId" />
+        <result column="playmate_id" property="playmateId" />
+        <result column="hours" property="hours" />
+        <result column="total_price" property="totalPrice" />
+        <result column="status" property="status" />
+        <result column="created_at" property="createdAt" />
+        <result column="updated_at" property="updatedAt" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, user_id, playmate_id, hours, total_price, status, created_at, updated_at
+    </sql>
+
+    <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM `order`
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.gamehub.entity.Order">
+        INSERT INTO `order` (user_id, playmate_id, hours, total_price, status, created_at, updated_at)
+        VALUES (#{userId}, #{playmateId}, #{hours}, #{totalPrice}, #{status}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <update id="updateById" parameterType="com.gamehub.entity.Order">
+        UPDATE `order`
+        SET
+        <if test="userId != null">user_id = #{userId},</if>
+        <if test="playmateId != null">playmate_id = #{playmateId},</if>
+        <if test="hours != null">hours = #{hours},</if>
+        <if test="totalPrice != null">total_price = #{totalPrice},</if>
+        <if test="status != null">status = #{status},</if>
+        <if test="updatedAt != null">updated_at = #{updatedAt}</if>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM `order` WHERE id = #{id}
+    </delete>
+
+    <select id="selectByUserId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM `order`
+        WHERE user_id = #{userId}
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="selectByPlaymateId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM `order`
+        WHERE playmate_id = #{playmateId}
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="selectByStatus" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM `order`
+        WHERE status = #{status}
+        ORDER BY created_at DESC
+    </select>
+</mapper>

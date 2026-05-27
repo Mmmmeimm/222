@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gamehub.mapper.GameDetailMapper">
+
+    <resultMap id="BaseResultMap" type="com.gamehub.entity.GameDetail">
+        <id column="id" property="id" />
+        <result column="category_id" property="categoryId" />
+        <result column="name" property="name" />
+        <result column="description" property="description" />
+        <result column="image_url" property="imageUrl" />
+        <result column="tags" property="tags" />
+        <result column="status" property="status" />
+        <result column="created_at" property="createdAt" />
+        <result column="updated_at" property="updatedAt" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, category_id, name, description, image_url, tags, status, created_at, updated_at
+    </sql>
+
+    <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM game_detail
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.gamehub.entity.GameDetail">
+        INSERT INTO game_detail (category_id, name, description, image_url, tags, status, created_at, updated_at)
+        VALUES (#{categoryId}, #{name}, #{description}, #{imageUrl}, #{tags}, #{status}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <update id="updateById" parameterType="com.gamehub.entity.GameDetail">
+        UPDATE game_detail
+        SET
+        <if test="categoryId != null">category_id = #{categoryId},</if>
+        <if test="name != null">name = #{name},</if>
+        <if test="description != null">description = #{description},</if>
+        <if test="imageUrl != null">image_url = #{imageUrl},</if>
+        <if test="tags != null">tags = #{tags},</if>
+        <if test="status != null">status = #{status},</if>
+        <if test="updatedAt != null">updated_at = #{updatedAt}</if>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM game_detail WHERE id = #{id}
+    </delete>
+
+    <select id="selectByCategoryId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM game_detail
+        WHERE category_id = #{categoryId} AND status = 1
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="searchByKeyword" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM game_detail
+        WHERE status = 1 AND (name LIKE CONCAT('%', #{keyword}, '%') OR description LIKE CONCAT('%', #{keyword}, '%'))
+        ORDER BY created_at DESC
+    </select>
+</mapper>

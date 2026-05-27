@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gamehub.mapper.PlaymateMapper">
+
+    <resultMap id="BaseResultMap" type="com.gamehub.entity.Playmate">
+        <id column="id" property="id" />
+        <result column="user_id" property="userId" />
+        <result column="game_category_id" property="gameCategoryId" />
+        <result column="rank_category_id" property="rankCategoryId" />
+        <result column="price_per_hour" property="pricePerHour" />
+        <result column="bio" property="bio" />
+        <result column="order_count" property="orderCount" />
+        <result column="rating" property="rating" />
+        <result column="status" property="status" />
+        <result column="created_at" property="createdAt" />
+        <result column="updated_at" property="updatedAt" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, user_id, game_category_id, rank_category_id, price_per_hour, bio, order_count, rating, status, created_at, updated_at
+    </sql>
+
+    <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM playmate
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.gamehub.entity.Playmate">
+        INSERT INTO playmate (user_id, game_category_id, rank_category_id, price_per_hour, bio, order_count, rating, status, created_at, updated_at)
+        VALUES (#{userId}, #{gameCategoryId}, #{rankCategoryId}, #{pricePerHour}, #{bio}, #{orderCount}, #{rating}, #{status}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <update id="updateById" parameterType="com.gamehub.entity.Playmate">
+        UPDATE playmate
+        SET
+        <if test="userId != null">user_id = #{userId},</if>
+        <if test="gameCategoryId != null">game_category_id = #{gameCategoryId},</if>
+        <if test="rankCategoryId != null">rank_category_id = #{rankCategoryId},</if>
+        <if test="pricePerHour != null">price_per_hour = #{pricePerHour},</if>
+        <if test="bio != null">bio = #{bio},</if>
+        <if test="orderCount != null">order_count = #{orderCount},</if>
+        <if test="rating != null">rating = #{rating},</if>
+        <if test="status != null">status = #{status},</if>
+        <if test="updatedAt != null">updated_at = #{updatedAt}</if>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM playmate WHERE id = #{id}
+    </delete>
+
+    <select id="selectByUserId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM playmate
+        WHERE user_id = #{userId}
+    </select>
+
+    <select id="selectByGameCategoryId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM playmate
+        WHERE game_category_id = #{gameCategoryId} AND status = 1
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="selectByRankCategoryId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM playmate
+        WHERE rank_category_id = #{rankCategoryId} AND status = 1
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="selectByPriceRange" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM playmate
+        WHERE price_per_hour BETWEEN #{minPrice} AND #{maxPrice} AND status = 1
+        ORDER BY price_per_hour ASC
+    </select>
+</mapper>

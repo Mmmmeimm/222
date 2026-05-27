@@ -44,4 +44,29 @@ public class UserController {
         Map<String, Object> stats = userService.getUserStats(id);
         return Result.success(stats);
     }
+
+    /**
+     * 更新当前用户个人资料
+     * @param user 用户信息
+     * @return 更新后的用户信息
+     */
+    @PutMapping("/profile")
+    public Result<User> updateProfile(@RequestBody User user) {
+        User updated = userService.updateProfile(user);
+        updated.setPassword(null); // 不返回密码
+        return Result.success(updated);
+    }
+
+    /**
+     * 获取当前登录用户信息
+     * @return 当前用户信息
+     */
+    @GetMapping("/current")
+    public Result<User> getCurrentUser() {
+        User user = userService.getCurrentUser();
+        if (user != null) {
+            user.setPassword(null);
+        }
+        return Result.success(user);
+    }
 }

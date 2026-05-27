@@ -194,6 +194,17 @@ public class PostController {
     }
 
     /**
+     * 获取当前用户的帖子列表
+     * @param userId 用户ID
+     * @return 帖子列表
+     */
+    @GetMapping("/my")
+    public Result<List<PostDetail>> getMyPosts(@RequestParam Long userId) {
+        List<PostDetail> posts = postService.getPostsByUserId(userId);
+        return Result.success(posts);
+    }
+
+    /**
      * 获取帖子评论列表
      * @param id 帖子ID
      * @return 评论列表
